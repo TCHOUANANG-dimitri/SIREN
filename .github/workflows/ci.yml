@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci --no-audit --no-fund
+      - run: npm install --no-audit --no-fund --no-save
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run i18n:check
