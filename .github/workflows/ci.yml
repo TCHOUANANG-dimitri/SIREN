@@ -67,7 +67,7 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: server/requirements.txt
-      - run: pip install -r requirements.txt "pytest>=9.0.3" httpx pip-audit
+      - run: pip install -r requirements.txt httpx pip-audit
       - run: python -m pytest -q
       - name: Audit des dépendances Python
         run: |
@@ -87,7 +87,7 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: server/requirements.txt
-      - run: pip install -r server/requirements.txt "pytest>=9.0.3" httpx
+      - run: pip install -r server/requirements.txt httpx
       - name: Le schéma data/schema.sql est reproductible depuis les migrations
         # Régénère depuis la référence puis compare : une migration non reportée
         # (ou un schéma édité à la main) fait échouer la CI.
